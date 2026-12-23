@@ -1,0 +1,11 @@
+/* Example of an app's own layer: a book library.
+   An app keeps a file like this in its own repo. It sets the brand colour and
+   adds what only this app needs, built from the core tokens, under its own prefix. */
+
+:root { --wb-brand-light: #2a5a99; --wb-brand-dark: #93b8e8; }
+
+/* A book cover, or its placeholder: <img class="lib-cover" width="26" height="39"> */
+.lib-cover { flex: none; border-radius: 2px; background: var(--muted); object-fit: cover; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+/* A passage a reader marked: <blockquote class="lib-quote">…<footer>…</footer></blockquote> */
+.lib-quote { margin: 0; padding-left: var(--wb-space-3); border-left: 3px solid var(--wb-brand); font-size: var(--wb-text-lg); line-height: 1.4; }
+.lib-quote > footer { margin-top: var(--wb-space-1); color: var(--muted-foreground); font-size: var(--wb-text-sm); }

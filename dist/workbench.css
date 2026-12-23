@@ -1,0 +1,328 @@
+/* Tokens. Generated from src/tokens.mjs: edit that file, then run `npm run build`. */
+:root {
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 10px;
+  --ring: var(--wb-brand);
+  --sidebar-ring: var(--wb-brand);
+  --wb-text-xs: 11px;
+  --wb-text-sm: 12px;
+  --wb-text-md: 13px;
+  --wb-text-lg: 16px;
+  --wb-text-xl: 20px;
+  --wb-space-1: 4px;
+  --wb-space-2: 8px;
+  --wb-space-3: 12px;
+  --wb-space-4: 16px;
+  --wb-space-5: 24px;
+  --wb-control-h: 30px;
+  --wb-sidebar-w: 216px;
+  --background: #f3f5f1;
+  --foreground: #16201b;
+  --card: #fbfcfa;
+  --card-foreground: #16201b;
+  --popover: #fbfcfa;
+  --popover-foreground: #16201b;
+  --primary: #16201b;
+  --primary-foreground: #fbfcfa;
+  --secondary: #e5e9e2;
+  --secondary-foreground: #16201b;
+  --muted: #e5e9e2;
+  --muted-foreground: #5c6860;
+  --accent: #e5e9e2;
+  --accent-foreground: #16201b;
+  --destructive: #ab2318;
+  --border: #d3d9cf;
+  --input: #d3d9cf;
+  --sidebar: #e9ede6;
+  --sidebar-foreground: #16201b;
+  --sidebar-primary: #16201b;
+  --sidebar-primary-foreground: #fbfcfa;
+  --sidebar-accent: #e5e9e2;
+  --sidebar-accent-foreground: #16201b;
+  --sidebar-border: #d3d9cf;
+  --wb-destructive-surface: #f7dfda;
+  --wb-warning: #8a4b00;
+  --wb-warning-surface: #f6e8cd;
+  --wb-success: #1c6a43;
+  --wb-shadow: 0 1px 0 rgba(22, 32, 27, 0.04), 0 8px 24px rgba(22, 32, 27, 0.1);
+  --wb-brand: var(--wb-brand-light, #16201b);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #111614;
+    --foreground: #e6ebe6;
+    --card: #171d1a;
+    --card-foreground: #e6ebe6;
+    --popover: #171d1a;
+    --popover-foreground: #e6ebe6;
+    --primary: #e6ebe6;
+    --primary-foreground: #171d1a;
+    --secondary: #212925;
+    --secondary-foreground: #e6ebe6;
+    --muted: #212925;
+    --muted-foreground: #8d998f;
+    --accent: #212925;
+    --accent-foreground: #e6ebe6;
+    --destructive: #f0908a;
+    --border: #2d3732;
+    --input: #2d3732;
+    --sidebar: #0c110f;
+    --sidebar-foreground: #e6ebe6;
+    --sidebar-primary: #e6ebe6;
+    --sidebar-primary-foreground: #171d1a;
+    --sidebar-accent: #212925;
+    --sidebar-accent-foreground: #e6ebe6;
+    --sidebar-border: #2d3732;
+    --wb-destructive-surface: #3b1d1a;
+    --wb-warning: #eaa95a;
+    --wb-warning-surface: #33270f;
+    --wb-success: #7fc79a;
+    --wb-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.4);
+    --wb-brand: var(--wb-brand-dark, #e6ebe6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"], :root.dark {
+  --background: #111614;
+  --foreground: #e6ebe6;
+  --card: #171d1a;
+  --card-foreground: #e6ebe6;
+  --popover: #171d1a;
+  --popover-foreground: #e6ebe6;
+  --primary: #e6ebe6;
+  --primary-foreground: #171d1a;
+  --secondary: #212925;
+  --secondary-foreground: #e6ebe6;
+  --muted: #212925;
+  --muted-foreground: #8d998f;
+  --accent: #212925;
+  --accent-foreground: #e6ebe6;
+  --destructive: #f0908a;
+  --border: #2d3732;
+  --input: #2d3732;
+  --sidebar: #0c110f;
+  --sidebar-foreground: #e6ebe6;
+  --sidebar-primary: #e6ebe6;
+  --sidebar-primary-foreground: #171d1a;
+  --sidebar-accent: #212925;
+  --sidebar-accent-foreground: #e6ebe6;
+  --sidebar-border: #2d3732;
+  --wb-destructive-surface: #3b1d1a;
+  --wb-warning: #eaa95a;
+  --wb-warning-surface: #33270f;
+  --wb-success: #7fc79a;
+  --wb-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.4);
+  --wb-brand: var(--wb-brand-dark, #e6ebe6);
+  color-scheme: dark;
+}
+
+/* Core components. Every colour, font and radius comes from a token (src/tokens.mjs). */
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: var(--wb-text-md) / 1.45 var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--wb-text-xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+h2 { font-size: var(--wb-text-md); font-weight: 700; }
+h3 { font-size: var(--wb-text-sm); font-weight: 700; }
+p { max-width: 72ch; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.wb-muted { color: var(--muted-foreground); }
+.wb-small { font-size: var(--wb-text-xs); }
+.wb-mono { font-family: var(--font-mono); }
+.wb-grow { flex: 1; min-width: 0; }
+.wb-stack { display: flex; flex-direction: column; gap: var(--wb-space-3); }
+.wb-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-space-2); }
+.wb-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--wb-space-3); }
+
+/* ---------- Buttons ---------- */
+.wb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--wb-control-h);
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) * 0.8);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font: 600 var(--wb-text-md) var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wb-btn:disabled, .wb-btn[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+.wb-btn--secondary { background: var(--card); border-color: var(--border); color: var(--foreground); }
+.wb-btn--secondary:hover { background: var(--muted); }
+.wb-btn--ghost { background: none; color: var(--foreground); }
+.wb-btn--ghost:hover { background: var(--muted); }
+.wb-btn--danger { background: none; border-color: var(--border); color: var(--destructive); }
+.wb-btn--danger:hover { background: var(--wb-destructive-surface); border-color: transparent; }
+.wb-btn--icon { width: var(--wb-control-h); padding: 0; }
+.wb-link { padding: 0; border: 0; background: none; color: var(--wb-brand); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+/* ---------- Fields ---------- */
+.wb-input, .wb-select {
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) * 0.8);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+}
+textarea.wb-input { padding-block: 7px; }
+.wb-input::placeholder { color: var(--muted-foreground); }
+.wb-input:focus-visible, .wb-select:focus-visible { outline: 2px solid var(--ring); outline-offset: 0; }
+.wb-input[aria-invalid="true"] { border-color: var(--destructive); }
+/* An input with a leading icon: <label class="wb-search"><svg>…</svg><input></label> */
+.wb-search {
+  display: flex;
+  align-items: center;
+  gap: var(--wb-space-2);
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) * 0.8);
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+.wb-search:focus-within { border-color: var(--muted-foreground); }
+.wb-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--foreground); font: inherit; }
+.wb-field { display: flex; flex-direction: column; gap: var(--wb-space-1); min-width: 0; }
+.wb-field > label { font-size: var(--wb-text-sm); font-weight: 700; }
+.wb-help { color: var(--muted-foreground); font-size: var(--wb-text-xs); }
+.wb-error { color: var(--destructive); font-size: var(--wb-text-xs); font-weight: 600; }
+/* <input type="checkbox" class="wb-switch"> */
+.wb-switch {
+  appearance: none;
+  position: relative;
+  width: 32px;
+  height: 18px;
+  flex: none;
+  margin: 0;
+  border-radius: 99px;
+  background: var(--border);
+  cursor: pointer;
+}
+.wb-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--card);
+  transition: transform 0.12s ease;
+}
+.wb-switch:checked { background: var(--primary); }
+.wb-switch:checked::after { transform: translateX(14px); background: var(--primary-foreground); }
+.wb-kbd { padding: 0 4px; border: 1px solid var(--border); border-radius: calc(var(--radius) * 0.4); color: var(--muted-foreground); font: 500 10px var(--font-mono); }
+
+/* Fingers need bigger targets than a mouse pointer. */
+@media (pointer: coarse) {
+  :root { --wb-control-h: 40px; }
+  .wb-input, .wb-select, .wb-search { min-height: 40px; font-size: 16px; }
+  .wb-chip { padding-block: 6px; }
+}
+
+/* ---------- Marks, chips and notices ----------
+   The shape says what a thing is: a square outline is a fact about an item,
+   a round chip is a choice a person can switch. */
+
+/* A fact about one item: <span class="wb-mark wb-mark--warn">Check</span> */
+.wb-mark {
+  display: inline-block;
+  flex: none;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.4);
+  color: var(--muted-foreground);
+  font-size: var(--wb-text-xs);
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.wb-mark--warn { border-color: currentColor; background: var(--wb-warning-surface); color: var(--wb-warning); }
+.wb-mark--bad { border-color: currentColor; background: var(--wb-destructive-surface); color: var(--destructive); }
+.wb-mark--brand { border-color: currentColor; color: var(--wb-brand); }
+
+/* A choice: <button class="wb-chip" aria-pressed="true">Unread</button> */
+.wb-chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: none;
+  color: var(--muted-foreground);
+  font: 500 var(--wb-text-sm) var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wb-chip:hover { color: var(--foreground); }
+.wb-chip.is-on, .wb-chip[aria-pressed="true"], .wb-chip[aria-current] { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
+
+.wb-notice { max-width: none; padding: 10px var(--wb-space-3); border-left: 3px solid var(--border); border-radius: calc(var(--radius) * 0.4) calc(var(--radius) * 0.8) calc(var(--radius) * 0.8) calc(var(--radius) * 0.4); background: var(--muted); }
+.wb-notice--warn { border-left-color: var(--wb-warning); background: var(--wb-warning-surface); color: var(--wb-warning); }
+.wb-notice--bad { border-left-color: var(--destructive); background: var(--wb-destructive-surface); color: var(--destructive); }
+.wb-ok { color: var(--wb-success); }
+.wb-progress { display: block; height: 4px; border-radius: 2px; background: var(--muted); overflow: hidden; }
+.wb-progress > * { display: block; height: 100%; border-radius: 2px; background: var(--wb-brand); }
+
+/* ---------- Containers and lists ---------- */
+.wb-card { min-width: 0; padding: var(--wb-space-3) var(--wb-space-4); border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+.wb-card > h2 { display: flex; justify-content: space-between; align-items: baseline; gap: var(--wb-space-2); margin-bottom: var(--wb-space-1); }
+.wb-card > h2 a { color: var(--muted-foreground); font-size: var(--wb-text-sm); font-weight: 500; text-decoration: none; }
+.wb-card > h2 a:hover { color: var(--foreground); }
+.wb-list { margin: 0; padding: 0; list-style: none; }
+.wb-row {
+  display: flex;
+  align-items: center;
+  gap: var(--wb-space-3);
+  min-width: 0;
+  padding: var(--wb-space-2) 0;
+  border-top: 1px solid var(--border);
+  text-decoration: none;
+}
+.wb-list > :first-child > .wb-row, .wb-list > .wb-row:first-child { border-top: 0; }
+a.wb-row:hover .wb-row-text > b { text-decoration: underline; text-underline-offset: 2px; }
+.wb-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.wb-row-text > b, .wb-row-text > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wb-row-text > b { font-weight: 600; }
+.wb-row-text > span { color: var(--muted-foreground); font-size: var(--wb-text-sm); }
+/* What sits at the end of a row when it is not a mark: a date, a count, an amount. */
+/* Figures that sit in a column are tabular, so they line up without a second typeface. */
+.wb-row-meta, .wb-table td, .wb-mark { font-variant-numeric: tabular-nums; }
+.wb-row-meta { flex: none; color: var(--muted-foreground); font-size: var(--wb-text-sm); white-space: nowrap; }
+.wb-tile {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: calc(var(--radius) * 0.6);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.wb-table { width: 100%; border-collapse: collapse; }
+.wb-table th { padding: 6px var(--wb-space-2); color: var(--muted-foreground); font-size: var(--wb-text-sm); font-weight: 600; text-align: left; }
+.wb-table td { padding: var(--wb-space-2); border-top: 1px solid var(--border); }
+.wb-table tbody tr:hover { background: var(--muted); }
+.wb-table .wb-num { text-align: right; }
+/* Label and value pairs: <dl class="wb-fields"><dt>…</dt><dd>…</dd></dl> */
+.wb-fields { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--wb-space-4); margin: 0; }
+.wb-fields > dt { color: var(--muted-foreground); }
+.wb-fields > dd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; min-width: 0; }

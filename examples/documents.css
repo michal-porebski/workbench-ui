@@ -1,0 +1,29 @@
+/* Example of an app's own layer: a document vault with deadlines.
+   An app keeps a file like this in its own repo. It sets the brand colour and
+   adds what only this app needs, built from the core tokens, under its own prefix. */
+
+:root { --wb-brand-light: #80590f; --wb-brand-dark: #dcb56c; }
+
+/* A date, set like the stamp on a library slip: <span class="doc-stamp"><b>02</b><span>Feb</span></span> */
+.doc-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 42px;
+  flex: none;
+  border: 1.5px solid currentColor;
+  border-radius: calc(var(--radius) * 0.6);
+  /* A second, thinner line inside the first, as a rubber stamp leaves. */
+  outline: 1px solid currentColor;
+  outline-offset: -5px;
+  color: var(--foreground);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.doc-stamp > b { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.doc-stamp > span { margin-top: 2px; font-size: 10px; font-weight: 700; }
+.doc-stamp--soon { color: var(--wb-warning); }
+.doc-stamp--past { color: var(--destructive); }
+.doc-stamp--quiet { color: var(--muted-foreground); }
