@@ -7,11 +7,13 @@ export const dark: Record<string, string>;
 
 export type IconName =
   | "home" | "file" | "users" | "user" | "lock" | "book" | "layers" | "tag" | "pen" | "search"
-  | "sliders" | "menu" | "upload" | "download" | "arrow-up" | "bookmark" | "send" | "check"
-  | "x" | "plus" | "trash" | "calendar" | "chevron-down" | "chevron-right";
+  | "sliders" | "menu" | "upload" | "download" | "arrow-up" | "bookmark" | "bookmark-filled" | "send" | "check"
+  | "x" | "plus" | "trash" | "calendar" | "chevron-down" | "chevron-left" | "chevron-right";
 
 /** Line icons on a 24px grid, as SVG path data. */
 export const icons: Record<IconName, string>;
+/** The icons whose shape is filled with the text colour: draw them with fill="currentColor", all others with fill="none". */
+export const filledIcons: IconName[];
 /** One icon as an SVG string, for HTML templates. */
 export function icon(name: IconName, size?: number): string;
 

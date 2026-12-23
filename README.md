@@ -3,20 +3,20 @@
 A small design system that holds the main direction only: colours, a typeface, basic components and an optional page layout. Each app adds its own layer on top. It is plain CSS, so a React app and a server that renders HTML strings can share it.
 
 - `src/tokens.mjs`: the colours, type and spacing, for light and dark. The source of truth.
-- `src/core.css`: the basic components (buttons, fields, marks, chips, notices, rows, cards, tables), all prefixed `wb-`.
-- `src/shell.css`: an optional page layout with a sidebar, a header and a composer.
+- `src/core.css`: the basic components (buttons, menus, fields, marks, chips, notices, cards, rows, rows that open, tables, pagers, empty states), all prefixed `wb-`.
+- `src/shell.css`: an optional page layout with a sidebar, a header and a composer, which also comes as a one-line search.
 - `index.js`: the icons, the tokens as JavaScript, and the font rules.
 - `fonts/`: Atkinson Hyperlegible Next and Mono (latin and latin-ext), with their licences.
 - `examples/`: two example app layers, for a document vault and a book library.
 - `gallery/index.html`: every component in the markup apps should copy.
-- [`DESIGN.md`](DESIGN.md): when to use what, and how an app extends it.
+- [`DESIGN.md`](DESIGN.md): when to use what, how an app extends it, and markup to copy for menus, rows that open, file fields, pagers, empty states and the one-line search.
 
 ## Install
 
 Pin a tag, so an app changes only when its pin does:
 
 ```sh
-npm install github:<owner>/workbench-ui#v0.1.0
+npm install github:<owner>/workbench-ui#v0.2.0
 ```
 
 ## Use
@@ -41,6 +41,18 @@ const button = `<button class="wb-btn">${icon("upload")}Upload</button>`;
 ```
 
 Serve the files listed in `fontFiles` from `fonts/` under the path given to `fontFaces`, and allow `font-src 'self'` if the app sends a content security policy.
+
+Every component works without a script. An app that uses menus (`wb-menu`) adds one short listener so they also close on a click outside and on Escape; it is in [`DESIGN.md`](DESIGN.md#menu).
+
+```html
+<details class="wb-menu">
+  <summary class="wb-btn wb-btn--secondary">Download</summary>
+  <div class="wb-menu-list">
+    <a class="wb-menu-item" href="/files/1.pdf" download>PDF, 2.1 MB</a>
+    <a class="wb-menu-item" href="/files/1.txt" download>Plain text, 40 KB</a>
+  </div>
+</details>
+```
 
 ## The app's own layer
 

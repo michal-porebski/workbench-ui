@@ -142,6 +142,19 @@
   color: var(--primary-foreground);
   cursor: pointer;
 }
+.wb-composer-send:disabled { opacity: 0.5; cursor: default; }
+/* The composer on one line, for a search:
+   <form class="wb-composer wb-composer--line" role="search"><input class="wb-composer-input" type="search"><button class="wb-composer-send">…</button></form>
+   It stays clear of a phone's home bar when the page sets viewport-fit=cover. */
+.wb-composer--line {
+  bottom: calc(var(--wb-space-4) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: var(--wb-space-2);
+  padding: var(--wb-space-2) var(--wb-space-2) var(--wb-space-2) var(--wb-space-4);
+}
+.wb-composer--line > .wb-composer-input { appearance: none; flex: 1; width: auto; min-width: 0; margin: 0; }
+.wb-composer--line > .wb-composer-send { flex: none; }
 
 /* The sidebar becomes a drawer on narrow screens. It needs no script:
    <input type="checkbox" id="wb-drawer" class="wb-drawer-toggle"> goes first in .wb-app,
@@ -167,6 +180,7 @@
   .wb-header { padding: 0 var(--wb-space-3); }
   .wb-content { padding: var(--wb-space-4) var(--wb-space-3); }
   .wb-composer { bottom: var(--wb-space-2); width: calc(100% - 2 * var(--wb-space-2)); margin-bottom: var(--wb-space-2); }
+  .wb-composer--line { bottom: calc(var(--wb-space-2) + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .wb-sidebar { transition: none; } }
 

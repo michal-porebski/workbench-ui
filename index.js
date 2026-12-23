@@ -18,6 +18,7 @@ export const icons = {
   download: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3",
   "arrow-up": "M12 19V5M5 12l7-7 7 7",
   bookmark: "M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z",
+  "bookmark-filled": "M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z",
   send: "M22 2 11 13M22 2l-7 20-4-9-9-4z",
   check: "M20 6 9 17l-5-5",
   x: "M18 6 6 18M6 6l12 12",
@@ -25,17 +26,22 @@ export const icons = {
   trash: "M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15",
   calendar: "M4 5h16v16H4zM16 3v4M8 3v4M4 11h16",
   "chevron-down": "M6 9l6 6 6-6",
+  "chevron-left": "M15 6l-6 6 6 6",
   "chevron-right": "M9 6l6 6-6 6",
 };
 
+/** The icons whose shape is filled with the text colour. All others are outlines. */
+export const filledIcons = ["bookmark-filled"];
+
 /**
  * One icon as an SVG string, for HTML templates. In JSX, draw the same thing
- * from `icons[name]`. The icon is decorative: label its button or link.
+ * from `icons[name]`, with fill="currentColor" for the names in
+ * `filledIcons`. The icon is decorative: label its button or link.
  */
 export function icon(name, size = 14) {
   const d = icons[name];
   if (!d) throw new Error(`workbench-ui: no icon named "${name}"`);
-  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filledIcons.includes(name) ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 }
 
 const RANGES = {

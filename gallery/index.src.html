@@ -28,9 +28,14 @@
     <a class="wb-brand" href="#"><span class="wb-monogram">W</span>Workbench</a>
     <nav>
       <a class="wb-nav-item" href="#lists" aria-current="page">{{icon:layers}}Lists</a>
+      <a class="wb-nav-item" href="#expand">{{icon:chevron-right}}Rows that open</a>
+      <a class="wb-nav-item" href="#pager">{{icon:chevron-left}}Pager</a>
+      <a class="wb-nav-item" href="#empty">{{icon:file}}Empty state</a>
       <a class="wb-nav-item" href="#status">{{icon:tag}}Marks and chips</a>
       <a class="wb-nav-item" href="#buttons">{{icon:check}}Buttons</a>
+      <a class="wb-nav-item" href="#menu">{{icon:chevron-down}}Menu</a>
       <a class="wb-nav-item" href="#fields">{{icon:pen}}Fields</a>
+      <a class="wb-nav-item" href="#search">{{icon:search}}One-line search</a>
       <a class="wb-nav-item" href="#type">{{icon:book}}Type</a>
       <a class="wb-nav-item" href="#colour">{{icon:bookmark}}Colour</a>
       <a class="wb-nav-item" href="#apps">{{icon:plus}}What an app adds</a>
@@ -89,6 +94,73 @@
         </div>
       </section>
 
+      <section id="expand">
+        <h2>Rows that open</h2>
+        <p class="wb-muted">A row that shows its details or forms in place. The second line says the current state, so most visits need no opening.</p>
+        <div class="wb-card">
+          <div class="wb-list">
+            <details class="wb-expand">
+              <summary class="wb-row"><span class="wb-row-text"><b>Language</b><span>English</span></span>{{icon:chevron-right}}</summary>
+              <div class="wb-expand-body">
+                <div class="wb-field"><label for="x-lang">Language</label><select class="wb-select" id="x-lang"><option>English</option><option>Polish</option></select></div>
+                <div class="wb-cluster"><button class="wb-btn wb-btn--secondary" type="button">Save language</button></div>
+              </div>
+            </details>
+            <details class="wb-expand" open>
+              <summary class="wb-row"><span class="wb-row-text"><b>Daily summary</b><span>Sent at 07:00</span></span><span class="wb-mark">On</span>{{icon:chevron-right}}</summary>
+              <div class="wb-expand-body">
+                <p class="wb-muted">One message a day with what was added and what is due.</p>
+                <div class="wb-field"><label for="x-time">Time</label><input class="wb-input" id="x-time" type="time" value="07:00"></div>
+                <div class="wb-cluster"><button class="wb-btn wb-btn--secondary" type="button">Save time</button><button class="wb-btn wb-btn--danger" type="button">Turn off</button></div>
+              </div>
+            </details>
+            <details class="wb-expand">
+              <summary class="wb-row"><span class="wb-row-text"><b>Access token</b><span>Expires in 3 days</span></span><span class="wb-mark wb-mark--warn">Check</span>{{icon:chevron-right}}</summary>
+              <div class="wb-expand-body">
+                <p class="wb-muted">Make a new token, then replace the old one where it is used.</p>
+                <div class="wb-cluster"><button class="wb-btn wb-btn--secondary" type="button">Make a new token</button></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="pager">
+        <h2>Pager</h2>
+        <p class="wb-muted">Under a list that comes in pages. The first and the last page leave out the button that leads nowhere.</p>
+        <div class="wb-card wb-stack">
+          <nav class="wb-pager" aria-label="Pages, first">
+            <span class="wb-pager-page">Page 1 of 7</span>
+            <a class="wb-btn wb-btn--secondary" href="#pager" rel="next">Next{{icon:chevron-right}}</a>
+          </nav>
+          <nav class="wb-pager" aria-label="Pages, middle">
+            <a class="wb-btn wb-btn--secondary" href="#pager" rel="prev">{{icon:chevron-left}}Previous</a>
+            <span class="wb-pager-page">Page 2 of 7</span>
+            <a class="wb-btn wb-btn--secondary" href="#pager" rel="next">Next{{icon:chevron-right}}</a>
+          </nav>
+          <nav class="wb-pager" aria-label="Pages, last">
+            <a class="wb-btn wb-btn--secondary" href="#pager" rel="prev">{{icon:chevron-left}}Previous</a>
+            <span class="wb-pager-page">Page 7 of 7</span>
+          </nav>
+        </div>
+      </section>
+
+      <section id="empty">
+        <h2>Empty state</h2>
+        <p class="wb-muted">In place of a list with nothing in it. It says what to do next, in words or with one button.</p>
+        <div class="wb-cols">
+          <div class="wb-card">
+            <p class="wb-empty">No documents match. <a href="#empty">Show all</a></p>
+          </div>
+          <div class="wb-card">
+            <div class="wb-empty">
+              <p>No documents yet. Upload one and it appears here once it is read.</p>
+              <a class="wb-btn wb-btn--secondary" href="#empty">{{icon:upload}}Upload a document</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="status">
         <h2>Marks and chips</h2>
         <p class="wb-muted">A square mark states a fact about one item and cannot be pressed. A round chip is a choice a person switches.</p>
@@ -106,6 +178,11 @@
             <button class="wb-chip" type="button" aria-pressed="false">Insurance</button>
             <button class="wb-chip" type="button" aria-pressed="false">2026</button>
           </div>
+          <p class="wb-muted">A pick is one choice from a list too long for chips. It fills once something other than its first option is chosen.</p>
+          <div class="wb-cluster">
+            <label class="wb-pick"><select aria-label="Type"><option value="">Any type</option><option>Insurance</option><option>Contract</option></select>{{icon:chevron-down:12}}</label>
+            <label class="wb-pick is-on"><select aria-label="Year"><option value="">Any year</option><option selected>2026</option><option>2025</option></select>{{icon:chevron-down:12}}</label>
+          </div>
           <p class="wb-notice">The library was last refreshed on 12 March.</p>
           <p class="wb-notice wb-notice--warn">One field was not found in the document. <button class="wb-link" type="button">Check it</button></p>
           <p class="wb-notice wb-notice--bad">This file could not be read. Upload it again as a PDF.</p>
@@ -121,9 +198,49 @@
           <button class="wb-btn wb-btn--ghost" type="button">Edit</button>
           <button class="wb-btn wb-btn--danger" type="button">Delete</button>
           <button class="wb-btn wb-btn--secondary" type="button">{{icon:upload}}Upload</button>
-          <button class="wb-btn wb-btn--secondary wb-btn--icon" type="button" aria-label="Bookmark">{{icon:bookmark}}</button>
+          <button class="wb-btn wb-btn--secondary wb-btn--icon" type="button" aria-label="Bookmark" aria-pressed="false">{{icon:bookmark}}</button>
+          <button class="wb-btn wb-btn--secondary wb-btn--icon" type="button" aria-label="Bookmark" aria-pressed="true">{{icon:bookmark-filled}}</button>
           <button class="wb-btn" type="button" disabled>Saving…</button>
           <button class="wb-link" type="button">Mark as right</button>
+        </div>
+      </section>
+
+      <section id="menu">
+        <h2>Menu</h2>
+        <p class="wb-muted">A button that opens a short list of actions. With only one action, use a plain button.</p>
+        <div class="wb-card">
+          <div class="wb-cluster wb-menu-bar">
+            <details class="wb-menu" name="menu">
+              <summary class="wb-btn wb-btn--secondary">{{icon:download}}Download{{icon:chevron-down:12}}</summary>
+              <div class="wb-menu-list">
+                <a class="wb-menu-item" href="#menu">PDF, 2.1 MB</a>
+                <a class="wb-menu-item" href="#menu">Plain text, 40 KB</a>
+                <button class="wb-menu-item" type="button" disabled>Images, being made</button>
+              </div>
+            </details>
+            <details class="wb-menu" name="menu">
+              <summary class="wb-btn wb-btn--secondary wb-btn--icon" aria-label="Send to" title="Send to">{{icon:send}}</summary>
+              <div class="wb-menu-list">
+                <form onsubmit="return false"><button class="wb-menu-item" type="submit">{{icon:book}}Tablet in the living room</button></form>
+                <form onsubmit="return false"><button class="wb-menu-item" type="submit">{{icon:file}}Printer</button></form>
+              </div>
+            </details>
+            <span class="wb-grow"></span>
+            <details class="wb-menu wb-menu--end" name="menu">
+              <summary class="wb-btn wb-btn--ghost">More{{icon:chevron-down:12}}</summary>
+              <div class="wb-menu-list">
+                <button class="wb-menu-item" type="button">Rename</button>
+                <button class="wb-menu-item" type="button">Move to another folder</button>
+              </div>
+            </details>
+            <details class="wb-menu wb-menu--end wb-menu--up" name="menu">
+              <summary class="wb-btn wb-btn--ghost">Opens up{{icon:chevron-down:12}}</summary>
+              <div class="wb-menu-list">
+                <button class="wb-menu-item" type="button">Upload a file</button>
+                <button class="wb-menu-item" type="button">Take a photo</button>
+              </div>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -148,8 +265,26 @@
             <label for="f-q">Search</label>
             <label class="wb-search">{{icon:search}}<input id="f-q" placeholder="Names, numbers, anything"><span class="wb-kbd">⌘K</span></label>
           </div>
+          <div class="wb-field">
+            <label for="f-file">Export file</label>
+            <input class="wb-input wb-input--file" type="file" id="f-file" accept=".json">
+            <span class="wb-help">Each upload replaces what is stored.</span>
+          </div>
+          <div class="wb-field">
+            <label for="f-file-busy">Export file, uploading</label>
+            <input class="wb-input wb-input--file" type="file" id="f-file-busy" disabled>
+          </div>
           <label class="wb-cluster"><input type="checkbox" class="wb-switch" checked> Send new books to the e-reader</label>
         </div>
+      </section>
+
+      <section id="search">
+        <h2>One-line search</h2>
+        <p class="wb-muted">The composer for an app whose main question is a search without filters. A page docks it at the bottom, where this page has the full composer.</p>
+        <form class="wb-composer wb-composer--line" role="search" onsubmit="return false">
+          <input class="wb-composer-input" type="search" name="q" placeholder="Search titles and names" aria-label="Search" autocomplete="off" enterkeyhint="search">
+          <button class="wb-composer-send" type="submit" aria-label="Search">{{icon:arrow-up:16}}</button>
+        </form>
       </section>
 
       <section id="type">
@@ -224,6 +359,20 @@
     root.dataset.theme = dark ? "light" : "dark";
   };
   document.getElementById("example").onclick = () => useExample(root.dataset.example === "library" ? "documents" : "library");
+  // Menus close on a click outside, after a choice and on Escape. An app adds the same lines once.
+  document.addEventListener("click", (event) => {
+    const item = event.target.closest(".wb-menu-item");
+    for (const menu of document.querySelectorAll(".wb-menu[open]")) {
+      if (!menu.contains(event.target) || menu.contains(item)) menu.open = false;
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    for (const menu of document.querySelectorAll(".wb-menu[open]")) {
+      if (menu.contains(document.activeElement)) menu.querySelector("summary").focus();
+      menu.open = false;
+    }
+  });
 </script>
 </body>
 </html>

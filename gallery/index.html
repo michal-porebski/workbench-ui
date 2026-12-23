@@ -29,9 +29,14 @@
     <a class="wb-brand" href="#"><span class="wb-monogram">W</span>Workbench</a>
     <nav>
       <a class="wb-nav-item" href="#lists" aria-current="page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Lists</a>
+      <a class="wb-nav-item" href="#expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Rows that open</a>
+      <a class="wb-nav-item" href="#pager"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Pager</a>
+      <a class="wb-nav-item" href="#empty"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg>Empty state</a>
       <a class="wb-nav-item" href="#status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01"/></svg>Marks and chips</a>
       <a class="wb-nav-item" href="#buttons"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Buttons</a>
+      <a class="wb-nav-item" href="#menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>Menu</a>
       <a class="wb-nav-item" href="#fields"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Fields</a>
+      <a class="wb-nav-item" href="#search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg>One-line search</a>
       <a class="wb-nav-item" href="#type"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v18H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Type</a>
       <a class="wb-nav-item" href="#colour"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Colour</a>
       <a class="wb-nav-item" href="#apps"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>What an app adds</a>
@@ -90,6 +95,73 @@
         </div>
       </section>
 
+      <section id="expand">
+        <h2>Rows that open</h2>
+        <p class="wb-muted">A row that shows its details or forms in place. The second line says the current state, so most visits need no opening.</p>
+        <div class="wb-card">
+          <div class="wb-list">
+            <details class="wb-expand">
+              <summary class="wb-row"><span class="wb-row-text"><b>Language</b><span>English</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
+              <div class="wb-expand-body">
+                <div class="wb-field"><label for="x-lang">Language</label><select class="wb-select" id="x-lang"><option>English</option><option>Polish</option></select></div>
+                <div class="wb-cluster"><button class="wb-btn wb-btn--secondary" type="button">Save language</button></div>
+              </div>
+            </details>
+            <details class="wb-expand" open>
+              <summary class="wb-row"><span class="wb-row-text"><b>Daily summary</b><span>Sent at 07:00</span></span><span class="wb-mark">On</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
+              <div class="wb-expand-body">
+                <p class="wb-muted">One message a day with what was added and what is due.</p>
+                <div class="wb-field"><label for="x-time">Time</label><input class="wb-input" id="x-time" type="time" value="07:00"></div>
+                <div class="wb-cluster"><button class="wb-btn wb-btn--secondary" type="button">Save time</button><button class="wb-btn wb-btn--danger" type="button">Turn off</button></div>
+              </div>
+            </details>
+            <details class="wb-expand">
+              <summary class="wb-row"><span class="wb-row-text"><b>Access token</b><span>Expires in 3 days</span></span><span class="wb-mark wb-mark--warn">Check</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
+              <div class="wb-expand-body">
+                <p class="wb-muted">Make a new token, then replace the old one where it is used.</p>
+                <div class="wb-cluster"><button class="wb-btn wb-btn--secondary" type="button">Make a new token</button></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="pager">
+        <h2>Pager</h2>
+        <p class="wb-muted">Under a list that comes in pages. The first and the last page leave out the button that leads nowhere.</p>
+        <div class="wb-card wb-stack">
+          <nav class="wb-pager" aria-label="Pages, first">
+            <span class="wb-pager-page">Page 1 of 7</span>
+            <a class="wb-btn wb-btn--secondary" href="#pager" rel="next">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          </nav>
+          <nav class="wb-pager" aria-label="Pages, middle">
+            <a class="wb-btn wb-btn--secondary" href="#pager" rel="prev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Previous</a>
+            <span class="wb-pager-page">Page 2 of 7</span>
+            <a class="wb-btn wb-btn--secondary" href="#pager" rel="next">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          </nav>
+          <nav class="wb-pager" aria-label="Pages, last">
+            <a class="wb-btn wb-btn--secondary" href="#pager" rel="prev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Previous</a>
+            <span class="wb-pager-page">Page 7 of 7</span>
+          </nav>
+        </div>
+      </section>
+
+      <section id="empty">
+        <h2>Empty state</h2>
+        <p class="wb-muted">In place of a list with nothing in it. It says what to do next, in words or with one button.</p>
+        <div class="wb-cols">
+          <div class="wb-card">
+            <p class="wb-empty">No documents match. <a href="#empty">Show all</a></p>
+          </div>
+          <div class="wb-card">
+            <div class="wb-empty">
+              <p>No documents yet. Upload one and it appears here once it is read.</p>
+              <a class="wb-btn wb-btn--secondary" href="#empty"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>Upload a document</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="status">
         <h2>Marks and chips</h2>
         <p class="wb-muted">A square mark states a fact about one item and cannot be pressed. A round chip is a choice a person switches.</p>
@@ -107,6 +179,11 @@
             <button class="wb-chip" type="button" aria-pressed="false">Insurance</button>
             <button class="wb-chip" type="button" aria-pressed="false">2026</button>
           </div>
+          <p class="wb-muted">A pick is one choice from a list too long for chips. It fills once something other than its first option is chosen.</p>
+          <div class="wb-cluster">
+            <label class="wb-pick"><select aria-label="Type"><option value="">Any type</option><option>Insurance</option><option>Contract</option></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+            <label class="wb-pick is-on"><select aria-label="Year"><option value="">Any year</option><option selected>2026</option><option>2025</option></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+          </div>
           <p class="wb-notice">The library was last refreshed on 12 March.</p>
           <p class="wb-notice wb-notice--warn">One field was not found in the document. <button class="wb-link" type="button">Check it</button></p>
           <p class="wb-notice wb-notice--bad">This file could not be read. Upload it again as a PDF.</p>
@@ -122,9 +199,49 @@
           <button class="wb-btn wb-btn--ghost" type="button">Edit</button>
           <button class="wb-btn wb-btn--danger" type="button">Delete</button>
           <button class="wb-btn wb-btn--secondary" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>Upload</button>
-          <button class="wb-btn wb-btn--secondary wb-btn--icon" type="button" aria-label="Bookmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+          <button class="wb-btn wb-btn--secondary wb-btn--icon" type="button" aria-label="Bookmark" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+          <button class="wb-btn wb-btn--secondary wb-btn--icon" type="button" aria-label="Bookmark" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
           <button class="wb-btn" type="button" disabled>Saving…</button>
           <button class="wb-link" type="button">Mark as right</button>
+        </div>
+      </section>
+
+      <section id="menu">
+        <h2>Menu</h2>
+        <p class="wb-muted">A button that opens a short list of actions. With only one action, use a plain button.</p>
+        <div class="wb-card">
+          <div class="wb-cluster wb-menu-bar">
+            <details class="wb-menu" name="menu">
+              <summary class="wb-btn wb-btn--secondary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="wb-menu-list">
+                <a class="wb-menu-item" href="#menu">PDF, 2.1 MB</a>
+                <a class="wb-menu-item" href="#menu">Plain text, 40 KB</a>
+                <button class="wb-menu-item" type="button" disabled>Images, being made</button>
+              </div>
+            </details>
+            <details class="wb-menu" name="menu">
+              <summary class="wb-btn wb-btn--secondary wb-btn--icon" aria-label="Send to" title="Send to"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></summary>
+              <div class="wb-menu-list">
+                <form onsubmit="return false"><button class="wb-menu-item" type="submit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v18H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Tablet in the living room</button></form>
+                <form onsubmit="return false"><button class="wb-menu-item" type="submit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg>Printer</button></form>
+              </div>
+            </details>
+            <span class="wb-grow"></span>
+            <details class="wb-menu wb-menu--end" name="menu">
+              <summary class="wb-btn wb-btn--ghost">More<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="wb-menu-list">
+                <button class="wb-menu-item" type="button">Rename</button>
+                <button class="wb-menu-item" type="button">Move to another folder</button>
+              </div>
+            </details>
+            <details class="wb-menu wb-menu--end wb-menu--up" name="menu">
+              <summary class="wb-btn wb-btn--ghost">Opens up<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="wb-menu-list">
+                <button class="wb-menu-item" type="button">Upload a file</button>
+                <button class="wb-menu-item" type="button">Take a photo</button>
+              </div>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -149,8 +266,26 @@
             <label for="f-q">Search</label>
             <label class="wb-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg><input id="f-q" placeholder="Names, numbers, anything"><span class="wb-kbd">⌘K</span></label>
           </div>
+          <div class="wb-field">
+            <label for="f-file">Export file</label>
+            <input class="wb-input wb-input--file" type="file" id="f-file" accept=".json">
+            <span class="wb-help">Each upload replaces what is stored.</span>
+          </div>
+          <div class="wb-field">
+            <label for="f-file-busy">Export file, uploading</label>
+            <input class="wb-input wb-input--file" type="file" id="f-file-busy" disabled>
+          </div>
           <label class="wb-cluster"><input type="checkbox" class="wb-switch" checked> Send new books to the e-reader</label>
         </div>
+      </section>
+
+      <section id="search">
+        <h2>One-line search</h2>
+        <p class="wb-muted">The composer for an app whose main question is a search without filters. A page docks it at the bottom, where this page has the full composer.</p>
+        <form class="wb-composer wb-composer--line" role="search" onsubmit="return false">
+          <input class="wb-composer-input" type="search" name="q" placeholder="Search titles and names" aria-label="Search" autocomplete="off" enterkeyhint="search">
+          <button class="wb-composer-send" type="submit" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </form>
       </section>
 
       <section id="type">
@@ -252,6 +387,20 @@
     root.dataset.theme = dark ? "light" : "dark";
   };
   document.getElementById("example").onclick = () => useExample(root.dataset.example === "library" ? "documents" : "library");
+  // Menus close on a click outside, after a choice and on Escape. An app adds the same lines once.
+  document.addEventListener("click", (event) => {
+    const item = event.target.closest(".wb-menu-item");
+    for (const menu of document.querySelectorAll(".wb-menu[open]")) {
+      if (!menu.contains(event.target) || menu.contains(item)) menu.open = false;
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    for (const menu of document.querySelectorAll(".wb-menu[open]")) {
+      if (menu.contains(document.activeElement)) menu.querySelector("summary").focus();
+      menu.open = false;
+    }
+  });
 </script>
 </body>
 </html>
