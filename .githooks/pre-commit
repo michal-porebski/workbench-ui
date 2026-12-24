@@ -1,0 +1,6 @@
+#!/bin/sh
+# Refuses a commit while dist/, fonts/fonts.css or the gallery differ from what src/ builds.
+node scripts/build.mjs --check || {
+  echo "Generated files are stale. Run: npm run build, then add the result." >&2
+  exit 1
+}

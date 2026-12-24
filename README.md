@@ -79,6 +79,12 @@ npm run check   # fails if those are out of date
 
 Edit `src/` and `gallery/index.src.html`, build, open `gallery/index.html` in a browser, and commit the built files with the change. The package has no dependencies and no install step: apps read the committed `dist/`. Release by bumping `version` in `package.json` and tagging the commit `v<version>`.
 
+A pre-commit hook in `.githooks/` runs the check and refuses a commit with stale built files. Turn it on once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
 ## Licence
 
 The code is MIT. The fonts are under the SIL Open Font License; see `fonts/OFL-*.txt`.
